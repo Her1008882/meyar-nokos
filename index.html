@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEYAR STORE</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffb6d9,#ff8ec7,#ff6fb5);
+min-height:100vh;
+color:#fff;
+}
+
+.login-page{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+padding:20px;
+}
+
+.login-box{
+width:100%;
+max-width:380px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(20px);
+padding:30px;
+border-radius:30px;
+box-shadow:0 15px 35px rgba(0,0,0,.2);
+text-align:center;
+animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+50%{transform:translateY(-8px);}
+}
+
+.logo{
+font-size:35px;
+margin-bottom:10px;
+}
+
+.login-box h1{
+font-size:26px;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+margin-top:10px;
+outline:none;
+}
+
+.btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+margin-top:15px;
+background:#ff3f93;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.03);
+}
+
+.dashboard{
+display:none;
+padding:20px;
+}
+
+.header{
+background:rgba(255,255,255,.15);
+padding:20px;
+border-radius:25px;
+backdrop-filter:blur(15px);
+margin-bottom:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+}
+
+.card{
+background:rgba(255,255,255,.15);
+padding:20px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.number{
+font-size:25px;
+font-weight:bold;
+margin-top:10px;
+}
+
+.menu{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.menu button{
+padding:18px;
+border:none;
+border-radius:20px;
+background:#ff3f93;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.section{
+margin-top:20px;
+background:rgba(255,255,255,.15);
+padding:20px;
+border-radius:25px;
+backdrop-filter:blur(15px);
+}
+
+.list{
+margin-top:10px;
+line-height:2;
+}
+
+.dark{
+background:#111 !important;
+}
+
+.dark .card,
+.dark .header,
+.dark .section{
+background:#1f1f1f;
+}
+
+.admin-panel{
+display:none;
+margin-top:20px;
+}
+
+.footer{
+text-align:center;
+margin-top:20px;
+opacity:.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-page" id="loginPage">
+
+<div class="login-box">
+<div class="logo">🎀</div>
+
+<h1>MEYAR STORE</h1>
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button class="btn" onclick="login()">LOGIN</button>
+
+<p style="margin-top:15px;">Pink Kawaii Digital Store 💕</p>
+
+</div>
+</div>
+
+<div class="dashboard" id="dashboard">
+
+<div class="header">
+<h2>🎀 MEYAR STORE</h2>
+<p>OWNER @Knnocki (Telegram)</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+User Aktif
+<div class="number" id="userAktif">0</div>
+</div>
+
+<div class="card">
+Layanan Aktif
+<div class="number">900+</div>
+</div>
+
+<div class="card">
+Saldo Demo
+<div class="number">Rp250.000</div>
+</div>
+
+<div class="card">
+Transaksi
+<div class="number">124</div>
+</div>
+
+</div>
+
+<div class="menu">
+
+<button onclick="showAlert('Deposit Demo')">💰 Deposit</button>
+
+<button onclick="showAlert('Riwayat Demo')">📄 Riwayat</button>
+
+<button onclick="showAlert('Produk Demo')">🛒 Produk</button>
+
+<button onclick="toggleDark()">🌙 Dark Mode</button>
+
+<button onclick="adminLogin()">👑 Admin</button>
+
+<button onclick="logout()">🚪 Logout</button>
+
+</div>
+
+<div class="section">
+<h3>📢 Informasi</h3>
+
+<div class="list">
+✔ Harga dapat berubah sewaktu-waktu<br>
+✔ Deposit minimum Rp1.000<br>
+✔ Wajib mengikuti ketentuan website<br>
+✔ Dashboard ini hanya DEMO
+</div>
+
+</div>
+
+<div class="section">
+<h3>📊 Aktivitas Demo</h3>
+
+<div class="list">
+User Login : Berhasil<br>
+Deposit : Demo Berhasil<br>
+Pembelian : Demo Berhasil<br>
+Saldo Bertambah : Demo
+</div>
+</div>
+
+<div class="section admin-panel" id="adminPanel">
+<h3>👑 Admin Panel Demo</h3>
+
+<div class="list">
+Total User : 1.284<br>
+Total Deposit : Rp23.500.000<br>
+Total Transaksi : 8.912<br>
+Server Status : Online 🟢
+</div>
+</div>
+
+<div class="footer">
+Made With 💕 By Meyar Store
+</div>
+
+</div>
+
+<script>
+
+function login(){
+
+let u=document.getElementById("username").value;
+let p=document.getElementById("password").value;
+
+if(u==="Meyar" && p==="Meyar"){
+
+document.getElementById("loginPage").style.display="none";
+document.getElementById("dashboard").style.display="block";
+
+}else{
+
+alert("Username atau Password Salah");
+
+}
+
+}
+
+function logout(){
+location.reload();
+}
+
+function showAlert(text){
+alert(text+" (Demo)");
+}
+
+function toggleDark(){
+document.body.classList.toggle("dark");
+}
+
+function adminLogin(){
+
+let kode=prompt("Masukkan Kode Admin");
+
+if(kode==="ADMIN2026"){
+
+document.getElementById("adminPanel").style.display="block";
+
+alert("Admin Panel Dibuka");
+
+}else{
+
+alert("Kode Salah");
+
+}
+
+}
+
+setInterval(()=>{
+
+document.getElementById("userAktif").innerHTML=
+Math.floor(Math.random()*300)+500;
+
+},1000);
+
+</script>
+
+</body>
+  </html>
